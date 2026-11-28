@@ -103,6 +103,13 @@
                 </LinearLayout>
 
                 <Button
+                    android:id="@+id/dumpBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Dump radio-apps (componenten)" />
+
+                <Button
                     android:id="@+id/broadcastBtn"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"

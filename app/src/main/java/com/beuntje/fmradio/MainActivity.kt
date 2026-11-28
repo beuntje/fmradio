@@ -65,6 +65,12 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.playPauseBtn).setOnClickListener { safe("playpause") { radio.mediaKey(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) } }
         findViewById<Button>(R.id.nextBtn).setOnClickListener { safe("next") { radio.mediaKey(KeyEvent.KEYCODE_MEDIA_NEXT) } }
         findViewById<Button>(R.id.broadcastBtn).setOnClickListener { safe("broadcast") { radio.broadcastTest() } }
+        findViewById<Button>(R.id.dumpBtn).setOnClickListener {
+            safe("dump") {
+                listOf("com.android.fmradio", "com.acloud.stub.localradio", "com.acloud.stub.extradio")
+                    .forEach { radio.dumpComponents(it) }
+            }
+        }
         findViewById<Button>(R.id.rescanBtn).setOnClickListener { scan() }
 
         log(

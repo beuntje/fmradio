@@ -78,6 +78,24 @@ class RadioController(private val context: Context, private val log: (String) ->
         }, 2000)
     }
 
+    // Logt alle componenten + exported-status + APK-pad, zodat intents/receivers van de radio-app te vinden zijn.
+    fun dumpComponents(pkg: String) {
+        try {
+            val flags = PackageManager.GET_ACTIVITIES or PackageManager.GET_SERVICES or
+                PackageManager.GET_RECEIVERS or PackageManager.GET_PROVIDERS
+            val info = context.packageManager.getPackageInfo(pkg, flags)
+            log("DUMP $pkg versie=${info.versionName} apk=${info.applicationInfo.sourceDir}")
+            fun line(kind: String, name: String, exported: Boolean, perm: String?) =
+                log("DUMP $pkg $kind $name exported=$exported perm=$perm")
+            info.activities?.forEach { line("activity", it.name, it.exported, null) }
+            info.services?.forEach { line("service", it.name, it.exported, it.permission) }
+            info.receivers?.forEach { line("receiver", it.name, it.exported, it.permission) }
+            info.providers?.forEach { line("provider", it.name, it.exported, it.readPermission) }
+        } catch (e: Throwable) {
+            log("DUMP $pkg: ${e.javaClass.name}: ${e.message}")
+        }
+    }
+
     fun mediaKey(keyCode: Int) {
         val name = KeyEvent.keyCodeToString(keyCode)
         try {
