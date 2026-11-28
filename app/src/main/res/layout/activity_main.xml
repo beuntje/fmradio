@@ -28,6 +28,15 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Voor de volgende test: start knop 1, probeer 4a en daarna 4c. Druk daarna op knop 7 en plak de DEX-regels hier. Die zijn waarschijnlijk de sleutel voor de frequentie."
+                    android:textColor="#B00020"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
                 <EditText
                     android:id="@+id/pkgInput"
                     android:layout_width="match_parent"
