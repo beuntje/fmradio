@@ -39,6 +39,7 @@
 
                 <Button
                     android:id="@+id/startBtn"
+                    android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
                     android:textSize="20sp"
@@ -75,7 +76,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:visibility="gone">
 
                     <Button
                         android:id="@+id/prevBtn"
@@ -148,6 +150,7 @@
 
                 <Button
                     android:id="@+id/broadcastBtn"
+                    android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
                     android:textSize="20sp"
