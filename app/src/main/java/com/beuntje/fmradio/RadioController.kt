@@ -135,18 +135,17 @@ class RadioController(private val context: Context, private val log: (String) ->
         }
     }
 
-    private val freqActions = listOf("xy.setfm.freq", "xy.open.freq", "com.yunos.intent.FM_SET_CURRENT")
     private val freqKeys = listOf("freq", "frequency", "fm_freq", "fmfreq", "value", "data", "FREQ", "channel", "fm")
 
     // Onbekende extra-namen en formaten: we sturen meerdere varianten en loggen elke.
-    fun setFrequency(mhz: Double) {
+    fun setFrequency(mhz: Double, action: String) {
         val variants = listOf<Pair<String, (Intent, String) -> Unit>>(
             "int x100" to { i, k -> i.putExtra(k, Math.round(mhz * 100).toInt()) },
             "int x10" to { i, k -> i.putExtra(k, Math.round(mhz * 10).toInt()) },
             "float" to { i, k -> i.putExtra(k, mhz.toFloat()) },
             "string" to { i, k -> i.putExtra(k, mhz.toString()) }
         )
-        for (action in freqActions) {
+        run {
             for ((label, put) in variants) {
                 try {
                     val intent = Intent(action)
@@ -180,6 +179,14 @@ class RadioController(private val context: Context, private val log: (String) ->
                     val text = String(zip.getInputStream(e).readBytes(), Charsets.ISO_8859_1)
                     re.findAll(text).map { it.value }
                         .filter { it.contains("freq", true) || it.startsWith("xy.") || it.contains("xygala") || it.contains("yunos") }
+                        .forEach { found.add(it) }
+                }
+            }
+            val libDir = context.packageManager.getApplicationInfo(pkg, 0).nativeLibraryDir
+            java.io.File(libDir ?: "").listFiles()?.forEach { f ->
+                if (f.name.endsWith(".so") && f.length() < 40_000_000) {
+                    re.findAll(String(f.readBytes(), Charsets.ISO_8859_1)).map { it.value }
+                        .filter { it.startsWith("xy.") || it.contains("xygala") || it.contains("yunos") || it.contains("setfm", true) }
                         .forEach { found.add(it) }
                 }
             }

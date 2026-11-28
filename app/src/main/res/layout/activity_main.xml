@@ -146,12 +146,38 @@
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
                     android:textSize="20sp"
-                    android:text="4. Zet frequentie (na 2 of 3 gestart)" />
+                    android:text="4a. Zet frequentie (xy.setfm.freq)" />
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingBottom="10dp"
-                    android:text="Stuurt xy.setfm.freq, xy.open.freq en FM_SET_CURRENT met de frequentie hierboven, in meerdere formaten. Start eerst knop 2 of 3. Verwacht: radio springt naar die frequentie. Zie log welke variant werkt."
+                    android:text="Eerst een radio laten spelen (knop 1). Stuurt alleen xy.setfm.freq met de frequentie hierboven in meerdere formaten. Verwacht: frequentie verandert zonder dat een app naar voren komt. Zie log welke variant."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
+                <Button
+                    android:id="@+id/freqOpenBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="4b. Zet frequentie (xy.open.freq)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Let op: deze opent waarschijnlijk een andere radio-app (zo gebeurde bij de eerste test). Alleen testen als 4a en 4c niets doen."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
+                <Button
+                    android:id="@+id/freqYunosBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="4c. Zet frequentie (FM_SET_CURRENT)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Eerst een radio laten spelen (knop 1). Stuurt alleen com.yunos.intent.FM_SET_CURRENT met de frequentie. Verwacht: frequentie verandert."
                     android:textColor="#555555"
                     android:textSize="14sp" />
 
@@ -193,7 +219,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingBottom="10dp"
-                    android:text="Leest strings uit de code van fmradio/extradio om de echte extra-namen (bijv. frequentie) te vinden. Geen zichtbaar effect; plak de DEX-logregels in de chat."
+                    android:text="Leest strings uit de code (dex + native libs) van fmradio, extradio en localradio om de echte extra-namen (bijv. frequentie) te vinden. Geen zichtbaar effect; plak de DEX-logregels in de chat."
                     android:textColor="#555555"
                     android:textSize="14sp" />
 
