@@ -32,7 +32,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingBottom="10dp"
-                    android:text="Voor de volgende test: start knop 1, probeer 4a en daarna 4c. Druk daarna op knop 7 en plak de DEX-regels hier. Die zijn waarschijnlijk de sleutel voor de frequentie."
+                    android:text="Volgende test: 1. Start knop 1 en ga met back terug naar deze app. 2. Tik op knop 7 en wacht tot er voor alle drie de apps DEX ...: klaar in het log staat. 3. Plak de DEX-regels in de chat."
                     android:textColor="#B00020"
                     android:textSize="16sp"
                     android:textStyle="bold" />
