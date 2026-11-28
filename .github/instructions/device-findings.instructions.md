@@ -27,3 +27,9 @@ Bron: online logs van 2026-11-28 (deviceId `alps-B9250L`).
 ## Volgende stappen
 - Test Start voor `com.acloud.stub.localradio` en `com.acloud.stub.extradio`.
 - Onderzoek activities/receivers van `com.android.fmradio` (`PackageManager.getPackageInfo(..., GET_ACTIVITIES | GET_RECEIVERS)`) en log die online.
+
+## Manifest-bevindingen (2e sessie)
+- `com.acloud.stub.localradio` (GalaRadio_integrate, Qt) is de echte radio; alleen `QtActivity`, intent-filter `xy.android.start.fm`. `extradio` (GalaRadio 2.3.24) start maar geeft geen geluid.
+- Head-unit broadcast-acties (receivers in extradio én com.android.fmradio): `xy.setfm.freq`, `xy.open.freq`, `com.yunos.intent.FM_SET_CURRENT`, `xy.android.mcu.radioreset`; extradio ook `xy.android.fm_scan_next`, `xy.android.fm_scan_prev`, `com.android.xygala.ACTION_CONTROL_RADIO`, `com.android.xygala.ACTION_LOCAL_RADIO`.
+- `com.android.fmradio` start via `FmMainActivity` (filter `xy.android.start.fmradio`); heeft exported `FmService` (`com.android.fmradio.IFmRadioService`).
+- Extra-namen/formaat van de frequentie zijn nog onbekend (zitten in dex); app probeert varianten en dumpt dex-strings.
