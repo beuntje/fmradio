@@ -51,6 +51,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="1. Speel Radio (localradio)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Start de echte radio (GalaRadio, localradio). Verwacht: radio opent en speelt. Dit werkte al."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/playExBtn"
@@ -58,6 +65,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="2. Speel Radio (extradio)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Start extradio (GalaRadio 2.3.24). Gaf eerder geen geluid, maar luistert wel naar xy.setfm.freq en scan-acties. Start hem voor test 4-6."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/playFmBtn"
@@ -65,6 +79,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="3. Speel FM-radio (com.android.fmradio)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Start de standaard MediaTek FM-app (FmMainActivity). Verwacht: scherm opent; kijk of er geluid is."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/playTargetBtn"
@@ -72,6 +93,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="Speel doel-app (optioneel)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Start de app uit het veld "Doel-pakketnaam" en stuurt een play-commando. Handig voor andere apps uit de lijst."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -119,6 +147,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="4. Zet frequentie (na 2 of 3 gestart)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Stuurt xy.setfm.freq, xy.open.freq en FM_SET_CURRENT met de frequentie hierboven, in meerdere formaten. Start eerst knop 2 of 3. Verwacht: radio springt naar die frequentie. Zie log welke variant werkt."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/scanNextBtn"
@@ -126,6 +161,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="5. Scan next (xy.android.fm_scan_next)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Stuurt broadcast xy.android.fm_scan_next. Start eerst knop 2 of 3. Verwacht: radio zoekt volgende zender."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/scanPrevBtn"
@@ -133,6 +175,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="6. Scan prev (xy.android.fm_scan_prev)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Stuurt broadcast xy.android.fm_scan_prev. Start eerst knop 2 of 3. Verwacht: radio zoekt vorige zender."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/dexBtn"
@@ -140,6 +189,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="7. Dump dex-strings (extra-namen)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Leest strings uit de code van fmradio/extradio om de echte extra-namen (bijv. frequentie) te vinden. Geen zichtbaar effect; plak de DEX-logregels in de chat."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/broadcastBtn"
@@ -155,6 +211,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="8. Dump radio-apps (componenten)" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Logt alle activities/services/receivers en manifest-strings van de radio-apps. Geen zichtbaar effect; resultaat staat in het log (al eerder gedaan)."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/rescanBtn"
@@ -162,6 +225,13 @@
                     android:layout_height="64dp"
                     android:textSize="20sp"
                     android:text="Scan apps opnieuw" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
+                    android:text="Scant de geïnstalleerde apps opnieuw en ververst de lijst links."
+                    android:textColor="#555555"
+                    android:textSize="14sp" />
             </LinearLayout>
         </ScrollView>
     </LinearLayout>

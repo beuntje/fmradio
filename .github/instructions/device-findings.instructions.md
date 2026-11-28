@@ -33,3 +33,6 @@ Bron: online logs van 2026-11-28 (deviceId `alps-B9250L`).
 - Head-unit broadcast-acties (receivers in extradio én com.android.fmradio): `xy.setfm.freq`, `xy.open.freq`, `com.yunos.intent.FM_SET_CURRENT`, `xy.android.mcu.radioreset`; extradio ook `xy.android.fm_scan_next`, `xy.android.fm_scan_prev`, `com.android.xygala.ACTION_CONTROL_RADIO`, `com.android.xygala.ACTION_LOCAL_RADIO`.
 - `com.android.fmradio` start via `FmMainActivity` (filter `xy.android.start.fmradio`); heeft exported `FmService` (`com.android.fmradio.IFmRadioService`).
 - Extra-namen/formaat van de frequentie zijn nog onbekend (zitten in dex); app probeert varianten en dumpt dex-strings.
+
+## UI-conventie
+- Zet onder elke zichtbare knop een korte uitleg (wat doet hij, wat is het verwacht resultaat, welke voorwaarde), omdat tests niet altijd meteen worden uitgevoerd. Houd de nummering in testvolgorde.
