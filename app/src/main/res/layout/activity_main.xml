@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"
+        android:orientation="horizontal">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/appList"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:paddingStart="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <EditText
+                    android:id="@+id/pkgInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Doel-pakketnaam"
+                    android:inputType="textNoSuggestions"
+                    android:text="com.android.fmradio"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/startBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Start Radio App" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/prevBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:textSize="20sp"
+                        android:text="Prev" />
+
+                    <Button
+                        android:id="@+id/playPauseBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:textSize="20sp"
+                        android:text="Play/Pause" />
+
+                    <Button
+                        android:id="@+id/nextBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:textSize="20sp"
+                        android:text="Next" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/broadcastBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Stuur Broadcast-test" />
+
+                <Button
+                    android:id="@+id/rescanBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Scan apps opnieuw" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/logScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:background="#111111"
+        android:padding="6dp">
+
+        <TextView
+            android:id="@+id/logView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textColor="#33FF33"
+            android:textSize="14sp"
+            android:textIsSelectable="true" />
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,21 @@
+services:
+  build:
+    image: mingc/android-build-box:latest
+    working_dir: /project
+    volumes:
+      - .:/project
+      - gradle-cache:/root/.gradle
+    # Downloads Gradle 8.7 (not in the image) and builds the debug APK.
+    command: >
+      bash -c "
+      set -e;
+      [ -d /root/.gradle/dist/gradle-8.7 ] || (mkdir -p /root/.gradle/dist &&
+      curl -sL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/g.zip &&
+      unzip -q /tmp/g.zip -d /root/.gradle/dist);
+      yes | sdkmanager --licenses >/dev/null || true;
+      /root/.gradle/dist/gradle-8.7/bin/gradle assembleDebug --no-daemon;
+      cp app/build/outputs/apk/debug/app-debug.apk fmradio-poc.apk &&
+      echo 'APK: fmradio-poc.apk'"
+
+volumes:
+  gradle-cache:
