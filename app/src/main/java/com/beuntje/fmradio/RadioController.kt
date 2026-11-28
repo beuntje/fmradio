@@ -168,34 +168,56 @@ class RadioController(private val context: Context, private val log: (String) ->
         }
     }
 
-    // Zoekt in classes*.dex naar strings met freq/fm/xy (extra-namen, acties).
+    // Zoekt (op een achtergrondthread) in dex en native libs naar strings met freq/xy./xygala/yunos.
     fun dumpDexStrings(pkg: String) {
-        try {
-            val apk = context.packageManager.getApplicationInfo(pkg, 0).sourceDir
-            val found = LinkedHashSet<String>()
-            val re = Regex("[ -~]{3,60}")
-            java.util.zip.ZipFile(apk).use { zip ->
-                zip.entries().asSequence().filter { it.name.startsWith("classes") && it.name.endsWith(".dex") }.forEach { e ->
-                    val text = String(zip.getInputStream(e).readBytes(), Charsets.ISO_8859_1)
-                    re.findAll(text).map { it.value }
-                        .filter { it.contains("freq", true) || it.startsWith("xy.") || it.contains("xygala") || it.contains("yunos") }
-                        .forEach { found.add(it) }
+        Thread {
+            try {
+                val ai = context.packageManager.getApplicationInfo(pkg, 0)
+                val found = LinkedHashSet<String>()
+                val keep = { t: String ->
+                    t.contains("freq", true) || t.startsWith("xy.") || t.contains("xygala") ||
+                        t.contains("yunos") || t.contains("setfm", true)
                 }
-            }
-            val libDir = context.packageManager.getApplicationInfo(pkg, 0).nativeLibraryDir
-            java.io.File(libDir ?: "").listFiles()?.forEach { f ->
-                if (f.name.endsWith(".so") && f.length() < 40_000_000) {
-                    re.findAll(String(f.readBytes(), Charsets.ISO_8859_1)).map { it.value }
-                        .filter { it.startsWith("xy.") || it.contains("xygala") || it.contains("yunos") || it.contains("setfm", true) }
-                        .forEach { found.add(it) }
+                log("DEX $pkg: start")
+                java.util.zip.ZipFile(ai.sourceDir).use { zip ->
+                    zip.entries().asSequence().filter { it.name.endsWith(".dex") }.forEach { e ->
+                        zip.getInputStream(e).use { scanPrintable(it, keep, found) }
+                    }
                 }
+                java.io.File(ai.nativeLibraryDir ?: "").listFiles()?.filter { it.name.endsWith(".so") }?.forEach { f ->
+                    f.inputStream().use { scanPrintable(it, keep, found) }
+                }
+                val list = found.toList()
+                if (list.isEmpty()) log("DEX $pkg: niets gevonden")
+                list.chunked(40).forEachIndexed { i, c -> log("DEX $pkg [$i]: ${c.joinToString(" | ")}") }
+                log("DEX $pkg: klaar (${list.size} strings)")
+            } catch (e: Throwable) {
+                log("DEX $pkg: ${e.javaClass.name}: ${e.message}")
             }
-            val list = found.toList()
-            list.chunked(40).forEachIndexed { i, c -> log("DEX $pkg [$i]: ${c.joinToString(" | ")}") }
-            if (list.isEmpty()) log("DEX $pkg: niets gevonden")
-        } catch (e: Throwable) {
-            log("DEX $pkg: ${e.javaClass.name}: ${e.message}")
+        }.start()
+    }
+
+    private fun scanPrintable(input: java.io.InputStream, keep: (String) -> Boolean, out: MutableSet<String>) {
+        val buf = ByteArray(65536)
+        val sb = StringBuilder()
+        fun flush() {
+            if (sb.length in 3..60 && out.size < 400) {
+                val t = sb.toString()
+                if (keep(t)) out.add(t)
+            }
+            sb.setLength(0)
         }
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) break
+            for (i in 0 until n) {
+                val b = buf[i].toInt()
+                if (b in 32..126) {
+                    if (sb.length < 200) sb.append(b.toChar())
+                } else flush()
+            }
+        }
+        flush()
     }
 
     fun mediaKey(keyCode: Int) {
