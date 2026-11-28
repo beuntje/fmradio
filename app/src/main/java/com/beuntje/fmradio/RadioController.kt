@@ -135,6 +135,62 @@ class RadioController(private val context: Context, private val log: (String) ->
         }
     }
 
+    private val freqActions = listOf("xy.setfm.freq", "xy.open.freq", "com.yunos.intent.FM_SET_CURRENT")
+    private val freqKeys = listOf("freq", "frequency", "fm_freq", "fmfreq", "value", "data", "FREQ", "channel", "fm")
+
+    // Onbekende extra-namen en formaten: we sturen meerdere varianten en loggen elke.
+    fun setFrequency(mhz: Double) {
+        val variants = listOf<Pair<String, (Intent, String) -> Unit>>(
+            "int x100" to { i, k -> i.putExtra(k, Math.round(mhz * 100).toInt()) },
+            "int x10" to { i, k -> i.putExtra(k, Math.round(mhz * 10).toInt()) },
+            "float" to { i, k -> i.putExtra(k, mhz.toFloat()) },
+            "string" to { i, k -> i.putExtra(k, mhz.toString()) }
+        )
+        for (action in freqActions) {
+            for ((label, put) in variants) {
+                try {
+                    val intent = Intent(action)
+                    freqKeys.forEach { put(intent, it) }
+                    context.sendBroadcast(intent)
+                    log("Freq $mhz via $action ($label): OK")
+                } catch (e: Throwable) {
+                    log("Freq $action ($label): ${e.javaClass.name}: ${e.message}")
+                }
+            }
+        }
+    }
+
+    fun simpleBroadcast(action: String) {
+        try {
+            context.sendBroadcast(Intent(action))
+            log("Broadcast $action: OK")
+        } catch (e: Throwable) {
+            log("Broadcast $action: ${e.javaClass.name}: ${e.message}")
+        }
+    }
+
+    // Zoekt in classes*.dex naar strings met freq/fm/xy (extra-namen, acties).
+    fun dumpDexStrings(pkg: String) {
+        try {
+            val apk = context.packageManager.getApplicationInfo(pkg, 0).sourceDir
+            val found = LinkedHashSet<String>()
+            val re = Regex("[ -~]{3,60}")
+            java.util.zip.ZipFile(apk).use { zip ->
+                zip.entries().asSequence().filter { it.name.startsWith("classes") && it.name.endsWith(".dex") }.forEach { e ->
+                    val text = String(zip.getInputStream(e).readBytes(), Charsets.ISO_8859_1)
+                    re.findAll(text).map { it.value }
+                        .filter { it.contains("freq", true) || it.startsWith("xy.") || it.contains("xygala") || it.contains("yunos") }
+                        .forEach { found.add(it) }
+                }
+            }
+            val list = found.toList()
+            list.chunked(40).forEachIndexed { i, c -> log("DEX $pkg [$i]: ${c.joinToString(" | ")}") }
+            if (list.isEmpty()) log("DEX $pkg: niets gevonden")
+        } catch (e: Throwable) {
+            log("DEX $pkg: ${e.javaClass.name}: ${e.message}")
+        }
+    }
+
     fun mediaKey(keyCode: Int) {
         val name = KeyEvent.keyCodeToString(keyCode)
         try {

@@ -71,6 +71,17 @@ class MainActivity : AppCompatActivity() {
                     .forEach { radio.dumpComponents(it); radio.dumpManifestStrings(it) }
             }
         }
+        findViewById<Button>(R.id.freqBtn).setOnClickListener {
+            safe("freq") {
+                val mhz = findViewById<EditText>(R.id.freqInput).text.toString().replace(',', '.').toDouble()
+                radio.setFrequency(mhz)
+            }
+        }
+        findViewById<Button>(R.id.scanNextBtn).setOnClickListener { safe("scan next") { radio.simpleBroadcast("xy.android.fm_scan_next") } }
+        findViewById<Button>(R.id.scanPrevBtn).setOnClickListener { safe("scan prev") { radio.simpleBroadcast("xy.android.fm_scan_prev") } }
+        findViewById<Button>(R.id.dexBtn).setOnClickListener {
+            safe("dex") { listOf("com.android.fmradio", "com.acloud.stub.extradio").forEach { radio.dumpDexStrings(it) } }
+        }
         findViewById<Button>(R.id.rescanBtn).setOnClickListener { scan() }
 
         log(

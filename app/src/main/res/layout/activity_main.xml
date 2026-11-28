@@ -109,6 +109,43 @@
                     android:textSize="20sp"
                     android:text="Dump radio-apps (componenten)" />
 
+                <EditText
+                    android:id="@+id/freqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Frequentie (MHz)"
+                    android:inputType="numberDecimal"
+                    android:text="100.0"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/freqBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Zet frequentie (broadcast-test)" />
+
+                <Button
+                    android:id="@+id/scanNextBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Scan next (xy.android.fm_scan_next)" />
+
+                <Button
+                    android:id="@+id/scanPrevBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Scan prev (xy.android.fm_scan_prev)" />
+
+                <Button
+                    android:id="@+id/dexBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Dump dex-strings (extra-namen)" />
+
                 <Button
                     android:id="@+id/broadcastBtn"
                     android:layout_width="match_parent"
