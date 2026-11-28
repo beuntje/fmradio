@@ -97,7 +97,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingBottom="10dp"
-                    android:text="Start de app uit het veld "Doel-pakketnaam" en stuurt een play-commando. Handig voor andere apps uit de lijst."
+                    android:text="Start de app uit het veld Doel-pakketnaam en stuurt een play-commando. Handig voor andere apps uit de lijst."
                     android:textColor="#555555"
                     android:textSize="14sp" />
 
