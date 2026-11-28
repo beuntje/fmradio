@@ -96,6 +96,45 @@ class RadioController(private val context: Context, private val log: (String) ->
         }
     }
 
+    // Leest de string-pool van de binaire AndroidManifest.xml (bevat actions, extras, categorieen).
+    fun dumpManifestStrings(pkg: String) {
+        try {
+            val apk = context.packageManager.getApplicationInfo(pkg, 0).sourceDir
+            val data = java.util.zip.ZipFile(apk).use { zip ->
+                zip.getInputStream(zip.getEntry("AndroidManifest.xml")).readBytes()
+            }
+            val bb = java.nio.ByteBuffer.wrap(data).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            val count = bb.getInt(16)
+            val utf8 = (bb.getInt(24) and 0x100) != 0
+            val poolStart = 8
+            val stringsStart = poolStart + bb.getInt(poolStart + 20)
+            val offsetsStart = poolStart + (bb.getShort(poolStart + 2).toInt() and 0xFFFF)
+            val out = ArrayList<String>()
+            for (i in 0 until count) {
+                var pos = stringsStart + bb.getInt(offsetsStart + 4 * i)
+                val str = if (utf8) {
+                    var len = data[pos].toInt() and 0xFF
+                    pos += if (len and 0x80 != 0) 2 else 1
+                    len = data[pos].toInt() and 0xFF
+                    pos += if (len and 0x80 != 0) 2 else 1
+                    var end = pos
+                    while (end < data.size && data[end].toInt() != 0) end++
+                    String(data, pos, end - pos, Charsets.UTF_8)
+                } else {
+                    var len = bb.getShort(pos).toInt() and 0xFFFF
+                    pos += 2
+                    if (len and 0x8000 != 0) { len = ((len and 0x7FFF) shl 16) or (bb.getShort(pos).toInt() and 0xFFFF); pos += 2 }
+                    String(data, pos, len * 2, Charsets.UTF_16LE)
+                }
+                if (str.isNotBlank() && !str.startsWith("android.R") && str.length < 120) out.add(str)
+            }
+            val interesting = out.filter { it.contains('.') || it.contains("freq", true) || it.contains("fm", true) }
+            log("MANIFEST $pkg (${out.size} strings): ${interesting.joinToString(" | ")}")
+        } catch (e: Throwable) {
+            log("MANIFEST $pkg: ${e.javaClass.name}: ${e.message}")
+        }
+    }
+
     fun mediaKey(keyCode: Int) {
         val name = KeyEvent.keyCodeToString(keyCode)
         try {

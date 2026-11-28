@@ -68,7 +68,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.dumpBtn).setOnClickListener {
             safe("dump") {
                 listOf("com.android.fmradio", "com.acloud.stub.localradio", "com.acloud.stub.extradio")
-                    .forEach { radio.dumpComponents(it) }
+                    .forEach { radio.dumpComponents(it); radio.dumpManifestStrings(it) }
             }
         }
         findViewById<Button>(R.id.rescanBtn).setOnClickListener { scan() }
