@@ -1,6 +1,6 @@
 # FM Radio POC
 
-Android (Kotlin, minSdk 29) proof of concept, landscape, voor het Chinese autoradio-scherm (B9250L). Doel: de ingebouwde FM-radio-app ontdekken, starten en aansturen.
+Android (Kotlin, minSdk 21) proof of concept, landscape, voor het Chinese autoradio-scherm (B9250L). Doel: de ingebouwde FM-radio-app ontdekken, starten en aansturen.
 
 ## Download
 
