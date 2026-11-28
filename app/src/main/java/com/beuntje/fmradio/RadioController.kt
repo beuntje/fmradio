@@ -1,8 +1,12 @@
 package com.beuntje.fmradio
 
 import android.content.Context
+import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.AudioManager
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.view.KeyEvent
 
@@ -21,6 +25,57 @@ class RadioController(private val context: Context, private val log: (String) ->
         } catch (e: Throwable) {
             log("Start $pkg: ${e.javaClass.name}: ${e.message}")
         }
+    }
+
+    // Probeert eerst de launcher-intent, daarna elke activity van het pakket.
+    fun startAny(pkg: String): Boolean {
+        try {
+            val pm = context.packageManager
+            pm.getLaunchIntentForPackage(pkg)?.let {
+                it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(it)
+                log("Start $pkg via launch-intent: OK")
+                return true
+            }
+            val main = Intent(Intent.ACTION_MAIN).setPackage(pkg)
+            val candidates = pm.queryIntentActivities(main, 0).map { it.activityInfo.name }.toMutableList()
+            val info = pm.getPackageInfo(pkg, PackageManager.GET_ACTIVITIES)
+            info.activities?.forEach { if (it.name !in candidates) candidates.add(it.name) }
+            log("Activities van $pkg: $candidates")
+            for (name in candidates) {
+                try {
+                    context.startActivity(
+                        Intent().setComponent(ComponentName(pkg, name)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                    log("Start $pkg/$name: OK")
+                    return true
+                } catch (e: Throwable) {
+                    log("Start $pkg/$name: ${e.javaClass.simpleName}: ${e.message}")
+                }
+            }
+        } catch (e: Throwable) {
+            log("StartAny $pkg: ${e.javaClass.name}: ${e.message}")
+        }
+        return false
+    }
+
+    // Start de radio-app en stuurt daarna een play-commando.
+    fun playRadio(pkg: String) {
+        val started = startAny(pkg)
+        Handler(Looper.getMainLooper()).postDelayed({
+            if (started) log("Play-commando naar $pkg")
+            mediaKey(KeyEvent.KEYCODE_MEDIA_PLAY)
+            try {
+                val intent = Intent(Intent.ACTION_MEDIA_BUTTON).setPackage(pkg)
+                intent.putExtra(Intent.EXTRA_KEY_EVENT, KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY))
+                context.sendBroadcast(intent)
+                intent.putExtra(Intent.EXTRA_KEY_EVENT, KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PLAY))
+                context.sendBroadcast(intent)
+                log("MEDIA_BUTTON PLAY naar $pkg: OK")
+            } catch (e: Throwable) {
+                log("MEDIA_BUTTON PLAY $pkg: ${e.javaClass.name}: ${e.message}")
+            }
+        }, 2000)
     }
 
     fun mediaKey(keyCode: Int) {

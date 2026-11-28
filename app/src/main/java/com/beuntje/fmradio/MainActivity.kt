@@ -56,7 +56,11 @@ class MainActivity : AppCompatActivity() {
             adapter = this@MainActivity.adapter
         }
 
-        findViewById<Button>(R.id.startBtn).setOnClickListener { safe("start") { radio.startApp(pkgInput.text.toString().trim()) } }
+        findViewById<Button>(R.id.startBtn).setOnClickListener { safe("start") { radio.startAny(pkgInput.text.toString().trim()) } }
+        findViewById<Button>(R.id.playLocalBtn).setOnClickListener { safe("play") { radio.playRadio("com.acloud.stub.localradio") } }
+        findViewById<Button>(R.id.playExBtn).setOnClickListener { safe("play") { radio.playRadio("com.acloud.stub.extradio") } }
+        findViewById<Button>(R.id.playFmBtn).setOnClickListener { safe("play") { radio.playRadio("com.android.fmradio") } }
+        findViewById<Button>(R.id.playTargetBtn).setOnClickListener { safe("play") { radio.playRadio(pkgInput.text.toString().trim()) } }
         findViewById<Button>(R.id.prevBtn).setOnClickListener { safe("prev") { radio.mediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS) } }
         findViewById<Button>(R.id.playPauseBtn).setOnClickListener { safe("playpause") { radio.mediaKey(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) } }
         findViewById<Button>(R.id.nextBtn).setOnClickListener { safe("next") { radio.mediaKey(KeyEvent.KEYCODE_MEDIA_NEXT) } }

@@ -44,6 +44,34 @@
                     android:textSize="20sp"
                     android:text="Start Radio App" />
 
+                <Button
+                    android:id="@+id/playLocalBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Speel Radio (localradio)" />
+
+                <Button
+                    android:id="@+id/playExBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Speel Radio (extradio)" />
+
+                <Button
+                    android:id="@+id/playFmBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Speel FM-radio (com.android.fmradio)" />
+
+                <Button
+                    android:id="@+id/playTargetBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:textSize="20sp"
+                    android:text="Speel doel-app" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
